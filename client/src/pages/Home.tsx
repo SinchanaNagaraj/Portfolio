@@ -25,14 +25,30 @@ export default function Home() {
           
           <Section delay={0.2}>
             <div className="relative mb-8">
-              <div className="flex items-start gap-8">
-                <div>
+              <div className="flex items-start justify-between gap-8">
+                <div className="flex-1">
                   <h1 className="text-6xl md:text-9xl font-display font-bold leading-none tracking-tighter">
                     <GlitchText text="SINCHANA" className="text-stroke text-white" /> <br />
                     <GlitchText text="NAGARAJ" className="text-stroke text-white" />
                   </h1>
                 </div>
-                {/* Profile Picture removed from header — placed near contact below */}
+                <div className="hidden md:block">
+                  <motion.div 
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.8, delay: 0.3 }}
+                    className="relative"
+                  >
+                    <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-primary/30 shadow-2xl">
+                      <img 
+                        src="/mypicture.jpg" 
+                        alt="Sinchana Nagaraj" 
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-primary/20 to-transparent"></div>
+                  </motion.div>
+                </div>
               </div>
             </div>
           </Section>
